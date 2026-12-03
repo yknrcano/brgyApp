@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { Alert, Image, Modal, Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
+import { Alert, Modal, Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import ScreenContainer from '../components/ScreenContainer';
 import ScreenHeader from '../components/ScreenHeader';
 import TicketCard from '../components/TicketCard';
+import ImagePlaceholder from '../components/ImagePlaceholder';
+import ImageWithPlaceholder from '../components/ImageWithPlaceholder';
 import TextField from '../components/TextField';
 import Chip from '../components/Chip';
 import Button from '../components/Button';
@@ -42,11 +44,11 @@ function ConcernDetailModal({ ticket, onClose }) {
               {images.length > 0 ? (
                 <ScrollView horizontal pagingEnabled showsHorizontalScrollIndicator={false}>
                   {images.map((uri) => (
-                    <Image key={uri} source={{ uri }} style={{ width: 320, height: 210 }} resizeMode="cover" />
+                    <ImageWithPlaceholder key={uri} uri={uri} style={{ width: 320, height: 210 }} />
                   ))}
                 </ScrollView>
-              ) : null}
-              <View style={{ padding: 20, paddingTop: images.length > 0 ? 16 : 52 }}>
+              ) : <ImagePlaceholder style={{ width: 320, height: 210 }} />}
+              <View style={{ padding: 20, paddingTop: 16 }}>
                 <Text style={{ color: colors.text, fontSize: 21, fontWeight: '800' }}>{ticket.title}</Text>
                 <Text style={{ color: colors.primary, fontSize: 13, fontWeight: '700', marginTop: 8 }}>
                   #{ticket.id} · {ticket.category} · {ticket.status}
@@ -169,7 +171,7 @@ export default function ConcernsScreen() {
             <View style={{ marginTop: 10, marginBottom: 14 }}>
               <ScrollView horizontal pagingEnabled showsHorizontalScrollIndicator={false}>
                 {proofUris.map((uri) => (
-                  <Image key={uri} source={{ uri }} style={{ width: proofPreviewWidth, height: 180, borderRadius: 12 }} resizeMode="cover" />
+                  <ImageWithPlaceholder key={uri} uri={uri} style={{ width: proofPreviewWidth, height: 180, borderRadius: 12 }} />
                 ))}
               </ScrollView>
               <Text style={{ color: colors.muted, fontSize: 12, marginTop: 6 }}>Swipe left or right to view your proof photos.</Text>

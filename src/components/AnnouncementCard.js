@@ -1,6 +1,7 @@
 import React from 'react';
-import { Image, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import Card from './Card';
+import ImageWithPlaceholder from './ImageWithPlaceholder';
 import { colors } from '../theme';
 
 export default function AnnouncementCard({ item, onPress, showImage = true, showBody = false }) {
@@ -10,10 +11,9 @@ export default function AnnouncementCard({ item, onPress, showImage = true, show
     <Card style={{ padding: 0, overflow: 'hidden', backgroundColor: isAdvisory ? colors.dangerSoft : colors.surface, borderColor: isAdvisory ? colors.danger : colors.border }}>
       <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`Open ${item.title}`}>
         {showImage ? (
-          <Image
-            source={item.image ? { uri: item.image } : require('../../assets/icon.png')}
+          <ImageWithPlaceholder
+            uri={item.image}
             style={{ width: '100%', height: 132, backgroundColor: colors.primarySoft }}
-            resizeMode="cover"
           />
         ) : null}
         <View style={{ minHeight: showBody ? 120 : 56, padding: 14, backgroundColor: isAdvisory ? colors.dangerSoft : colors.surface }}>

@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { Image, Modal, Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
+import { Modal, Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import ScreenContainer from '../components/ScreenContainer';
 import ScreenHeader from '../components/ScreenHeader';
 import AnnouncementCard from '../components/AnnouncementCard';
 import Chip from '../components/Chip';
+import ImagePlaceholder from '../components/ImagePlaceholder';
+import ImageWithPlaceholder from '../components/ImageWithPlaceholder';
 import { FEED } from '../data/mock';
 import { useConcerns } from '../data/concernStore';
 import { BARANGAY_NAME, colors, spacing } from '../theme';
@@ -49,29 +51,30 @@ function FeedDetailModal({ item, onClose, vote, onVote }) {
         <View style={{ overflow: 'hidden', backgroundColor: colors.surface, borderRadius: 16 }}>
           {item ? (
             <ScrollView bounces={false}>
-              {images.length > 0 ? (
-                <View>
+              <View>
+                {images.length > 0 ? (
                   <ScrollView horizontal pagingEnabled showsHorizontalScrollIndicator={false}>
                     {images.map((image) => (
-                      <Image
+                      <ImageWithPlaceholder
                         key={image}
-                        source={{ uri: image }}
+                        uri={image}
                         style={{ width: carouselWidth, height: 210, backgroundColor: colors.primarySoft }}
-                        resizeMode="cover"
                       />
                     ))}
                   </ScrollView>
-                  <Pressable
-                    onPress={onClose}
-                    accessibilityRole="button"
-                    accessibilityLabel="Close details"
-                    hitSlop={8}
-                    style={{ position: 'absolute', top: 12, right: 12, width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(15, 23, 42, 0.72)' }}
-                  >
-                    <Text style={{ color: '#fff', fontSize: 24, lineHeight: 26 }}>×</Text>
-                  </Pressable>
-                </View>
-              ) : null}
+                ) : (
+                  <ImagePlaceholder style={{ width: carouselWidth, height: 210 }} />
+                )}
+                <Pressable
+                  onPress={onClose}
+                  accessibilityRole="button"
+                  accessibilityLabel="Close details"
+                  hitSlop={8}
+                  style={{ position: 'absolute', top: 12, right: 12, width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(15, 23, 42, 0.72)' }}
+                >
+                  <Text style={{ color: '#fff', fontSize: 24, lineHeight: 26 }}>×</Text>
+                </Pressable>
+              </View>
               <View style={{ padding: spacing.lg }}>
                 <Text style={{ color: colors.text, fontSize: 21, fontWeight: '800' }}>{item.title}</Text>
                 <Text style={{ color: colors.primary, fontSize: 13, fontWeight: '700', marginTop: spacing.sm }}>
