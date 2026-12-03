@@ -18,22 +18,6 @@ cd brgyApp
 npm ci
 ```
 
-## Configure Supabase
-
-Copy the example environment file to `.env`:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Then edit `.env` and set your Supabase project URL and publishable/anon key:
-
-```env
-EXPO_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-EXPO_PUBLIC_SUPABASE_ANON_KEY=your-publishable-or-anon-key
-```
-
-Expo includes variables prefixed with `EXPO_PUBLIC_` in the app bundle. Use only a publishable/anon key with appropriate Supabase Row Level Security policies. Never use or expose a Supabase service-role key in the mobile app.
 
 ## Run the app
 
